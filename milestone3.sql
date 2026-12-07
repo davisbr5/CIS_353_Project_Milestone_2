@@ -28,7 +28,7 @@ CREATE TABLE app_user (
 CREATE TABLE community (
 	community_id INT,
 	date_made TIMESTAMPTZ NOT NULL,
-	image BLOB,
+	image BYTEA,
 	name VARCHAR(40),
 	username VARCHAR(40) NOT NULL,
 	PRIMARY KEY (community_id),
