@@ -14,6 +14,37 @@ CREATE TABLE contact (
 	PRIMARY KEY (contact_id)
 );
 
+CREATE TABLE app_user (
+	username VARCHAR(40),
+	password VARCHAR(40) NOT NULL,
+	date_made TIMESTAMPTZ,
+	bank_id INT,
+	contact_id INT NOT NULL,
+	PRIMARY KEY (username),
+	FOREIGN KEY (bank_id) REFERENCES banking(bank_id),
+	FOREIGN KEY (contact_id) REFERENCES contact(contact_id)
+);
+
+CREATE TABLE community (
+	community_id INT,
+	date_made TIMESTAMPTZ NOT NULL,
+	image BLOB,
+	name VARCHAR(40),
+	username VARCHAR(40) NOT NULL,
+	PRIMARY KEY (community_id),
+	FOREIGN KEY (username) REFERENCES app_user(username)
+);
+
+CREATE TABLE post (
+	post_id INT,
+	date_made TIMESTAMPTZ NOT NULL,
+	username VARCHAR(40),
+	community_id INT,
+	PRIMARY KEY (post_id),
+	FOREIGN KEY (username) REFERENCES app_user(username),
+	FOREIGN KEY (community_id) REFERENCES community(community_id)
+);
+
 CREATE TABLE ad_order (
 	ord_id INT,
 	ad_total INT,
@@ -21,7 +52,7 @@ CREATE TABLE ad_order (
 	username VARCHAR(40) NOT NULL,
 	post_id INT,
 	PRIMARY KEY (ord_id),
-	FOREIGN KEY (username) REFERENCES user(username),
+	FOREIGN KEY (username) REFERENCES app_user(username),
 	FOREIGN KEY (post_id) REFERENCES post(post_id)
 );
 
@@ -52,17 +83,6 @@ CREATE TABLE moderator (
 	FOREIGN KEY (emp_id) REFERENCES employee(emp_id)
 );
 
-CREATE TABLE user (
-	username VARCHAR(40),
-	password VARCHAR(40) NOT NULL,
-	date_made TIMESTAMPTZ,
-	bank_id INT,
-	contact_id INT NOT NULL,
-	PRIMARY KEY (username),
-	FOREIGN KEY (bank_id) REFERENCES banking(bank_id),
-	FOREIGN KEY (contact_id) REFERENCES contact(contact_id)
-);
-
 CREATE TABLE m_mods_u (
 	mod_id INT,
 	time TIMESTAMPTZ,
@@ -71,14 +91,14 @@ CREATE TABLE m_mods_u (
 	username VARCHAR(40),
 	PRIMARY KEY (mod_id),
 	FOREIGN KEY (emp_id) REFERENCES moderator(emp_id),
-	FOREIGN KEY (username) REFERENCES user(username)
+	FOREIGN KEY (username) REFERENCES app_user(username)
 );
 
 CREATE TABLE joins (
 	username VARCHAR(40),
 	community_id INT,
 	PRIMARY KEY (username, community_id),
-	FOREIGN KEY (username) REFERENCES user(username),
+	FOREIGN KEY (username) REFERENCES app_user(username),
 	FOREIGN KEY (community_id) REFERENCES community(community_id)
 );
 
@@ -87,18 +107,8 @@ CREATE TABLE rates (
 	post_id INT,
 	rating INT,
 	PRIMARY KEY (username, post_id),
-FOREIGN KEY (username) REFERENCES user(username),
-FOREIGN KEY (post_id) REFERENCES post(post_id)
-);
-
-CREATE TABLE community (
-	community_id INT,
-	date_made TIMESTAMPTZ NOT NULL,
-	image BLOB,
-	name VARCHAR(40),
-	username VARCHAR(40) NOT NULL,
-	PRIMARY KEY (community_id),
-	FOREIGN KEY (username) REFERENCES user(username)
+    FOREIGN KEY (username) REFERENCES app_user(username),
+    FOREIGN KEY (post_id) REFERENCES post(post_id)
 );
 
 CREATE TABLE community_keyword (
@@ -114,8 +124,8 @@ CREATE TABLE forum (
 	title VARCHAR(40),
 	username VARCHAR(40) NOT NULL,
 	community_id INT NOT NULL,
-	PRIMARY KEY (post_id),
-	FOREIGN KEY (username) REFERENCES user(username),
+	PRIMARY KEY (forum_id),
+	FOREIGN KEY (username) REFERENCES app_user(username),
 	FOREIGN KEY (community_id) REFERENCES community(community_id)
 );
 
@@ -124,16 +134,6 @@ CREATE TABLE forum_keyword (
 	keyword VARCHAR(40),
 	PRIMARY KEY (forum_id, keyword),
 	FOREIGN KEY (forum_id) REFERENCES forum(forum_id)
-);
-
-CREATE TABLE post (
-	post_id INT,
-	date_made TIMESTAMPTZ NOT NULL,
-	username VARCHAR(40),
-	community_id INT
-	PRIMARY KEY (post_id),
-	FOREIGN KEY (username) REFERENCES user(username),
-	FOREIGN KEY (community_id) REFERENCES community(community_id)
 );
 
 CREATE TABLE post_keyword (
