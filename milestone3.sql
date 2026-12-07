@@ -1,10 +1,10 @@
 CREATE TABLE banking (
-bank_id INT,
-acc_num INT,
-routing_num INT,
-acc_type VARCHAR(10),
-bank_name VARCHAR(40),
-PRIMARY KEY (bank_id)
+    bank_id INT,
+    acc_num INT,
+    routing_num INT,
+    acc_type VARCHAR(10),
+    bank_name VARCHAR(40),
+    PRIMARY KEY (bank_id)
 );
 
 CREATE TABLE contact (
