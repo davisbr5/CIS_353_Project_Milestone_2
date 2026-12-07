@@ -355,107 +355,105 @@ VALUES
     (29, 'Mike Taylor', 994723861, '2023-04-03', NULL, FALSE, 57900, 29, 29),
     (30, 'Sam Livingston', 907581294, '2016-07-11', '2022-01-28', TRUE, 140900, 30, 30)
 
-/*
 INSERT INTO app_user
 VALUES
-	('xX_chillguy_Xx', 'zzz', '', NULL, 31)
-    ('AlphaBetSoup67', 'SigmaSoupEater', '', NULL, 32)
-    ('JeremyPlayz', 'MinecraftAccountLostAgain', '', NULL, 33)
-    ('Username', 'IWasFirstAndYouWasTooSlow', '', NULL, 34)
-    ('FirstName', 'Password', '', NULL, 35)
-    ('FirstNameLastName', 'PassWordPassWord', '', NULL, 36)
-    ('Name', 'PassCode', '', NULL, 37)
-    ('Jeremie67', 'MomLetMePlay', '', NULL, 38)
-    ('CallMeAZoo', 'Take2P!lls&Kalamazoo', '', NULL, 39)
-    ('ScottMichael', 'MifflinDunder', '', NULL, 40)
+	('xX_chillguy_Xx', 'zzz', '2011-04-20', NULL, 31),
+    ('AlphaBetSoup67', 'SigmaSoupEater', '2011-08-12', NULL, 32),
+    ('JeremyPlayz', 'MinecraftAccountLostAgain', '2012-04-24', NULL, 33),
+    ('Username', 'IWasFirstAndYouWasTooSlow', '2013-02-27', NULL, 34),
+    ('FirstName', 'Password', '2014-08-09', NULL, 35),
+    ('FirstNameLastName', 'PassWordPassWord', '2015-05-04', NULL, 36),
+    ('Name', 'PassCode', '2016-06-02', NULL, 37),
+    ('Jeremie67', 'MomLetMePlay', '2016-09-07', NULL, 38),
+    ('CallMeAZoo', 'Take2P!lls&Kalamazoo', '2018-06-24', NULL, 39),
+    ('ScottMichael', 'MifflinDunder', '2018-07-09', NULL, 40),
 
-    ('chillguy67', '67chillguy', '', NULL, 41)
-    ('LexicaFormat', 'abc123', '', NULL, 42)
-    ('BachMozart', 'KingSpeechSymp7Movt2', '', NULL, 43)
-    ('WhoStoleUsername', 'Iliterallyjoinedfirstday', '', NULL, 44)
-    ('BachMozartAlt', 'WHOSTOLEBACHMOZART!DEUTSCH', '', NULL, 45)
-    ('First', 'First', '', NULL, 46)
-    ('iLoveAds', 'iHateAds', '', NULL, 47)
-    ('Username67', 'Password67', '', NULL, 48)
-    ('BeamMeUpScotty', 'StarTrekFan2020', '', NULL, 49)
-    ('SeeUInAFortNight', 'FORTNITE BATTLE ROYALE', '', NULL, 50)
+    ('chillguy67', '67chillguy', '2018-11-12', NULL, 41),
+    ('LexicaFormat', 'abc123', '2019-04-08', NULL, 42),
+    ('BachMozart', 'KingSpeechSymp7Movt2', '2020-03-26', NULL, 43),
+    ('WhoStoleUsername', 'Iliterallyjoinedfirstday', '2020-09-08', NULL, 44),
+    ('BachMozartAlt', 'WHOSTOLEBACHMOZART!DEUTSCH', '2020-10-25', NULL, 45),
+    ('First', 'First', '2021-03-09', NULL, 46),
+    ('iLoveAds', 'iHateAds', '2021-03-17', NULL, 47),
+    ('Username67', 'Password67', '2021-11-26', NULL, 48),
+    ('BeamMeUpScotty', 'StarTrekFan2020', '2022-01-06', NULL, 49),
+    ('SeeUInAFortNight', 'FORTNITE BATTLE ROYALE', '2022-06-15', NULL, 50),
 
-    ('ChillGuy', 'ChiliGuy', '', NULL, 51)
-    ('MoviesCritic', 'YourMoviesBasic', '', NULL, 52)
-    ('PepsiMan67', 'Oh YEAAHHH, PEPSIMAN', '', NULL, 53)
-    ('sadguy', 'how to not be sad and alone', '', NULL, 54)
-    ('Jacob_Livingston', 'pass1234567890', '', NULL, 55)
-    ('PythonGambit', 'ChessJava', '', NULL, 56)
-    ('ChessLaRook', 'RookTakesYOURQUEEN', '', NULL, 57)
-    ('ChatGPTFan67', 'vibepass', '', NULL, 58)
-    ('KevinBaconClub', 'Tremors 1 and FootLoose', '', NULL, 59)
-    ('PeterPizzaTime', 'CarryingPizzaBoxThroughoutHalfLife', '', NULL, 60)
+    ('ChillGuy', 'ChiliGuy', '2024-02-22', NULL, 51),
+    ('MoviesCritic', 'YourMoviesBasic', '2024-10-11', NULL, 52),
+    ('PepsiMan67', 'Oh YEAAHHH, PEPSIMAN', '2025-10-21', NULL, 53),
+    ('sadguy', 'how to not be sad and alone', '2025-11-12', NULL, 54),
+    ('Jacob_Livingston', 'pass1234567890', '2025-11-16', NULL, 55),
+    ('PythonGambit', 'ChessJava', '2013-02-04', NULL, 56),
+    ('ChessLaRook', 'RookTakesYOURQUEEN', '2013-03-15', NULL, 57),
+    ('ChatGPTFan67', 'vibepass', '2013-04-02', NULL, 58),
+    ('KevinBaconClub', 'Tremors 1 and FootLoose', '2013-10-21', NULL, 59),
+    ('PeterPizzaTime', 'CarryingPizzaBoxThroughoutHalfLife', '2013-11-23', NULL, 60),
 
-    ('qwerty', 'qwertyuiopasdfghjklzxcvbnm1234567890', '', NULL, 61)
-    ('MathNerd', '25 Dec = 31 Oct; Isaac Newton', '', NULL, 62)
-    ('BaseballFan', 'DETRIOT TIGERS GONNA WIN! BET!', '', NULL, 63)
-    ('FootballWatcher', 'DETRIOT LIONS GONNA WIN! BET!', '', NULL, 64)
-    ('67alpha67', 'unc stop trying to steal my acc', '', NULL, 65)
-    ('xX_genz_Xx', 'Who let these kids get iPads? Gen X', '', NULL, 66)
-    ('AntzInMyJeanz', 'Honey, I shrunk the kids again.', '', NULL, 67)
-    ('xX_Sonic_Xx', 'My name is Sonic, the Blue Blur.', '', NULL, 68)
-    ('tablet67', 'skibihi67', '', NULL, 69)
-    ('Marge_Philips', 'Marge Plus Larry Philips', '', NULL, 70)
+    ('qwerty', 'qwertyuiopasdfghjklzxcvbnm1234567890', '2014-10-25', NULL, 61),
+    ('MathNerd', '25 Dec = 31 Oct; Isaac Newton', '2016-04-21', NULL, 62),
+    ('BaseballFan', 'DETRIOT TIGERS GONNA WIN! BET!', '2016-05-15', NULL, 63),
+    ('FootballWatcher', 'DETRIOT LIONS GONNA WIN! BET!', '2016-08-18', NULL, 64),
+    ('67alpha67', 'unc stop trying to steal my acc', '2016-10-14', NULL, 65),
+    ('xX_genz_Xx', 'Who let these kids get iPads? Gen X', '2017-07-30', NULL, 66),
+    ('AntzInMyJeanz', 'Honey, I shrunk the kids again.', '2018-01-31', NULL, 67),
+    ('xX_Sonic_Xx', 'My name is Sonic, the Blue Blur.', '2018-04-06', NULL, 68),
+    ('tablet67', 'skibihi67', '2018-12-26', NULL, 69),
+    ('Marge_Philips', 'Marge Plus Larry Philips', '2020-03-21', NULL, 70),
 
-    ('Aliens_Real', 'AirForce Would Also Like To See The Flight Logs', '', NULL, 71)
-    ('MotorBikes', 'Harry Davidson Go Brrr Brrr', '', NULL, 72)
-    ('RadicalLarry', '106BreachedContainmentAlarmEXE', '', NULL, 73)
-    ('DetectiveCrabtree', 'iamthetrueinventorofallthings', '', NULL, 74)
-    ('HowDoILogOff', 'The Cat Wont Let Press The Power Button', '', NULL, 75)
-    ('NationalBobs', 'IndependenceFreedomDotCom', '', NULL, 76)
-    ('BackInMyDays', 'WhyDoesEveryAILookLikeSwamp', '', NULL, 77)
-    ('HELP_ME', 'SH01189998819991197253', '', NULL, 78)
-    ('DoctorApartment', 'ieventuallygetitright', '', NULL, 79)
-    ('Gregory_House', 'MottoEverybodyLies', '', NULL, 80)
+    ('Aliens_Real', 'AirForce Wants To See The Flight Logs', '2021-01-31', NULL, 71),
+    ('MotorBikes', 'Harry Davidson Go Brrr Brrr', '2022-01-20', NULL, 72),
+    ('RadicalLarry', '106BreachedContainmentAlarmEXE', '2022-08-04', NULL, 73),
+    ('DetectiveCrabtree', 'iamthetrueinventorofallthings', '2023-03-28', NULL, 74),
+    ('HowDoILogOff', 'The Cat Wont Let Press The Power Button', '2023-04-27', NULL, 75),
+    ('NationalBobs', 'IndependenceFreedomDotCom', '2023-11-10', NULL, 76),
+    ('BackInMyDays', 'WhyDoesEveryAILookLikeSwamp', '2024-01-14', NULL, 77),
+    ('HELP_ME', 'SH01189998819991197253', '2024-03-26', NULL, 78),
+    ('DoctorApartment', 'ieventuallygetitright', '2024-11-26', NULL, 79),
+    ('Gregory_House', 'MottoEverybodyLies', '2025-05-31', NULL, 80),
 
-    ('Willson_Bay', 'WhyDidMyWifeLeftMe', '', NULL, 81)
-    ('Hudson_Bay_Company', 'IHearYeeHaveBeavers', '', NULL, 82)
-    ('British_Empire', 'ObeyQueenVictoriaOrders', '', NULL, 83)
-    ('Frankreich', 'Rule Franks, French Rules The Waves', '', NULL, 84)
-    ('GotOils_67', 'USAEnteredChat: Mine', '', NULL, 85)
-    ('TanksExpert', 'NO! That is clearly a WW1 tank not WW2', '', NULL, 86)
-    ('TruthSeekerTM', 'All censored conspiracy theories are real', '', NULL, 87)
-    ('ConsiergeSarah', 'We be all right if we make it around the corner', '', NULL, 88)
-    ('Sarah_Harding', 'Busy On A Photo Trip Off The Coast', '', NULL, 89)
-    ('xX_Doom_Xx', 'Every device can have Doom imported onto', '', NULL, 90)
+    ('Willson_Bay', 'WhyDidMyWifeLeftMe', '2011-01-22', NULL, 81),
+    ('Hudson_Bay_Company', 'IHearYeeHaveBeavers', '2011-04-12', NULL, 82),
+    ('British_Empire', 'ObeyQueenVictoriaOrders', '2011-04-21', NULL, 83),
+    ('Frankreich', 'Rule Franks, French Rules The Waves', '2011-08-15', NULL, 84),
+    ('GotOils_67', 'USAEnteredChat: Mine', '2011-11-13', NULL, 85),
+    ('TanksExpert', 'NO! That is clearly a WW1 tank not WW2', '2012-02-19', NULL, 86),
+    ('TruthSeekerTM', 'Censored conspiracy theories are real', '2012-03-03', NULL, 87),
+    ('ConsiergeSarah', 'We be all right if we make it around', '2012-07-22', NULL, 88),
+    ('Sarah_Harding', 'Busy On A Photo Trip Off The Coast', '2012-08-10', NULL, 89),
+    ('xX_Doom_Xx', 'Every device can have Doom imported onto', '2013-08-02', NULL, 90),
 
     --Advertisers
-    ('Dannys_Tractors_N_Supplies', 'dannystractornsupplies@01234', '', 31, 91)
-    ('Official_Burger_Hub', 'burgerHub123!@#', '', 32, 92)
-    ('Official_Soda_Hub', 'sodahubsuperior', '' , 33, 93)
-    ('Pop_Mountain_Official', 'popmountaintastebetter', '', 34, 94)
-    ('Patricks_Grills_Store', 'patrickgs2020', '', 35, 95)
-    ('Larrys_EFixer_Verified', 'lefixer@)@)2020', '', 36, 96)
-    ('Big_Hats_Store', 'bighatsandBIGHATS', '', 37, 97)
-    ('Patriot_Clothing_Official', 'patriotic1776', '', 38, 98)
-    ('FutureAI_Verified', 'vibecodemeapassword', '', 39, 99)
-    ('Big_Als_Official_AI', 'passwordgenerated', '', 40, 100)
+    ('Dannys_Tractors_N_Supplies', 'dannystractornsupplies@01234', '2013-12-29', 31, 91),
+    ('Official_Burger_Hub', 'burgerHub123!@#', '2014-06-30', 32, 92),
+    ('Official_Soda_Hub', 'sodahubsuperior', '2018-07-03', 33, 93),
+    ('Pop_Mountain_Official', 'popmountaintastebetter', '2019-01-24', 34, 94),
+    ('Patricks_Grills_Store', 'patrickgs2020', '2020-02-17', 35, 95),
+    ('Larrys_EFixer_Verified', 'lefixer@)@)2020', '2020-11-14', 36, 96),
+    ('Big_Hats_Store', 'bighatsandBIGHATS', '2021-07-09', 37, 97),
+    ('Patriot_Clothing_Official', 'patriotic1776', '2021-09-19', 38, 98),
+    ('FutureAI_Verified', 'vibecodemeapassword', '2022-08-18', 39, 99),
+    ('Big_Als_Official_AI', 'passwordgenerated', '2022-10-21', 40, 100),
 
     --Creators
-    ('Media_Trilogy', 'Lucas&SteveCombattingScams', '' , 41, 101)
-    ('Jacobinson', 'CardGameplay,somuchbetter', '' , NULL, 102)
-    ('DawnBakerVA', 'Let’s rock at the crack of dawn.', '' , NULL, 103)
-    ('MikeMikeTwitchTV', 'Hello, I solve calls that no one has.', '' , 42, 104)
-    ('GreensSmith', 'It was the Grandma in the Living Room with the Phone', '' , NULL, 105)
-    ('AnnoyingDuck', 'DuckDuckDuckDuckQuackersDuckDuckQuack', '' , NULL, 106)
-    ('ViligantePranksterTwitchTV', 'Ayo CHILL! Million Villagers VS Scam Center', '' , 43, 107)
-    ('FreddyGregVA', 'YouHaveToVent.JustLikeThePopularGame', '' , NULL, 108)
-    ('SarahBayVA', 'MovieQuotesalwaysgetalaugh', '' , NULL, 109)
-    ('AIAgainstScamsTwitchTV', 'AI fighting scammers using AI. Poetic Irony', '' , 44, 110)
+    ('Media_Trilogy', 'Lucas&SteveCombattingScams', '2023-01-06', 41, 101),
+    ('Jacobinson', 'CardGameplay,somuchbetter', '2023-05-23', NULL, 102),
+    ('DawnBakerVA', 'Lets rock at the crack of dawn.', '2023-07-10', NULL, 103),
+    ('MikeMikeTwitchTV', 'Hello, I solve calls that no one has.', '2024-09-04', 42, 104),
+    ('GreensSmith', 'It was the Grandma', '2025-08-08', NULL, 105),
+    ('AnnoyingDuck', 'DuckDuckDuckDuckQuackersDuckDuckQuack', '2011-04-23', NULL, 106),
+    ('ViligantePranksterTwitchTV', 'CHILL! Million Villagers VS Scam Center', '2011-04-26', 43, 107),
+    ('FreddyGregVA', 'YouHaveToVent.JustLikeThePopularGame', '2014-11-07', NULL, 108),
+    ('SarahBayVA', 'MovieQuotesalwaysgetalaugh', '2015-12-10', NULL, 109),
+    ('AIAgainstScamsTwitchTV', 'AI fighting scammers using AI. Irony', '2016-02-05', 44, 110),
 
-    ('Old_Robert_Timmy', 'My gift card is,,, Huh, who are you? Where am I?', '' , NULL, 111)
-    ('FreeBirdTwitchTV', 'Scammers are actually govt agents', '' , 45, 112)
-    ('WastingScammersMoneyInc', 'Scammer got 10k? Nice, that went into the expenses', '' , 46, 113)
-    ('CookingSPAMonCalls', 'Hi, it’s your Chef Douglas in the kitchen.', '' , 47, 114)
-    ('GeneralSpamious', 'Mmh, General Scamalot. How nice to meet you.', '' , NULL, 115)
-    ('CountTanner', 'Mmh. Double the pride, twice the fall.', '' , NULL, 116)
-    ('JediAnakinVA', 'I will bring peace, order, and security to my new empire.', '' , NULL, 117)
-    ('CartoonCallersTwitchTV', 'Uncle Grandpa did it better. Steven Time', '' , 48, 118)
-    ('WhoDidItBetterTwitchTV', 'Ngl, the AI did do a better job than the printer.', '' , 49, 119)
-    ('ScamCallChessAnalyzer', 'Oooh! What a blunder telling the gift card PIN', '' , 50, 120)
-*/
+    ('Old_Robert_Timmy', 'Huh, who are you? Where am I?', '2018-10-26', NULL, 111),
+    ('FreeBirdTwitchTV', 'Scammers are actually govt agents', '2019-03-17', 45, 112),
+    ('WastingScammersMoneyInc', 'Scammer got 10k?', '2011-09-30', 46, 113),
+    ('CookingSPAMonCalls', 'its your Chef Douglas in the kitchen.', '2013-02-06', 47, 114),
+    ('GeneralSpamious', 'General Scamalot. How nice to meet you.', '2019-08-03', NULL, 115),
+    ('CountTanner', 'Mmh. Double the pride, twice the fall.', '2019-10-08', NULL, 116),
+    ('JediAnakinVA', 'I will bring peace to my empire.', '2022-05-28', NULL, 117),
+    ('CartoonCallersTwitchTV', 'Uncle Grandpa did it better. Steven Time', '2022-09-14', 48, 118),
+    ('WhoDidItBetterTwitchTV', 'Ngl, the AI did better job', '2023-07-30', 49, 119),
+    ('ScamCallChessAnalyzer', 'What a blunder telling the card PIN', '2025-02-13' , 50, 120)
