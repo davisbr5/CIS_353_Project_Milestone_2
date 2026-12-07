@@ -32,7 +32,7 @@ CREATE TABLE employee (
 	emp_start TIMESTAMPTZ NOT NULL,
 	emp_end TIMESTAMPTZ,
 	is_retired BOOLEAN,
-	salary DECIMAL(,),
+	salary INT NOT NULL,
 	bank_id INT NOT NULL,
 	contact_id INT NOT NULL,
 	PRIMARY KEY (emp_id),
@@ -77,7 +77,7 @@ CREATE TABLE m_mods_u (
 CREATE TABLE joins (
 	username VARCHAR(40),
 	community_id INT,
-	PRIMARY KEY (username, community_id)
+	PRIMARY KEY (username, community_id),
 	FOREIGN KEY (username) REFERENCES user(username),
 	FOREIGN KEY (community_id) REFERENCES community(community_id)
 );
