@@ -1394,3 +1394,79 @@ VALUES
     (24, '2025-12-01 18:26:00', 'Suspicious account activity and spam', 17, 'PepsiMan67'),
     (25, '2026-03-19 13:58:00', 'Harassment in the Medical Mysteries community', 9, 'Jacob_Livingston'),
     (26, '2026-08-07 10:10:00', 'Posting links to phishing websites', 29, 'sadguy');
+
+-- Queries
+-- How many employees are working at the company?
+SELECT COUNT(*) AS total_emp
+FROM employee
+WHERE emp_end IS NULL;
+
+-- How much of the expenses is the employees’ salary?
+SELECT SUM(salary) AS total_salary
+FROM employee;
+
+-- What is the average salary of the employees?
+SELECT AVG(salary) AS avg_salary
+FROM employee;
+
+-- How much of the expenses is office employees’ salary?
+SELECT SUM(salary) AS total_salary
+FROM employee
+WHERE emp_id IN (SELECT emp_id FROM office);
+
+-- What is the average salary of the office employees?
+SELECT AVG(salary) AS avg_salary
+FROM employee
+WHERE emp_id IN (SELECT emp_id FROM office);
+
+-- How much of the expenses is the moderators' salary?
+SELECT SUM(salary) AS total_salary
+FROM employee
+WHERE emp_id IN (SELECT emp_id FROM moderator);
+
+-- What is the average salary of the moderators?
+SELECT AVG(salary) AS avg_salary
+FROM employee
+WHERE emp_id IN (SELECT emp_id FROM moderator);
+
+-- Which employees were hired within the last year?
+SELECT emp_id
+FROM employee
+WHERE emp_start >= NOW() - INTERVAL '1 year';
+
+-- Which employees are working at the company the longest?
+SELECT emp_id
+FROM employee
+WHERE emp_end IS NULL
+ORDER BY emp_start ASC;
+
+-- How popular are the banks among the employees?
+SELECT bank_name, COUNT(bank_id)
+FROM banking
+WHERE bank_id IN (SELECT bank_id FROM employee)
+GROUP BY bank_name;
+
+-- How popular are the account types from each bank among the employees?
+SELECT bank_name, acc_type, COUNT(bank_id)
+FROM banking
+WHERE bank_id IN (SELECT bank_id FROM employee)
+GROUP BY bank_name, acc_type;
+
+-- Which moderators have moderated the most?
+SELECT emp_id, COUNT(mod_id) as total_modded
+FROM m_mods_u
+GROUP BY emp_id
+ORDER BY total_modded DESC;
+
+-- Which users have been moderated the most?
+SELECT username, COUNT(mod_id) AS total_modded
+FROM m_mods_u
+GROUP BY username
+ORDER BY total_modded DESC;
+
+-- Which community has the most users?
+SELECT community_id, COUNT(username) AS total_users
+FROM joins
+GROUP BY community_id
+ORDER BY total_users DESC
+LIMIT 1;
