@@ -457,3 +457,31 @@ VALUES
     ('CartoonCallersTwitchTV', 'Uncle Grandpa did it better. Steven Time', '2022-09-14', 48, 118),
     ('WhoDidItBetterTwitchTV', 'Ngl, the AI did better job', '2023-07-30', 49, 119),
     ('ScamCallChessAnalyzer', 'What a blunder telling the card PIN', '2025-02-13' , 50, 120)
+
+INSERT INTO community
+VALUES
+    (1,  '2011-05-10', NULL, 'British Empire History',      'British_Empire'),
+    (2,  '2012-03-05', NULL, 'Tank History Buffs',          'TanksExpert'),
+    (3,  '2012-04-01', NULL, 'Conspiracy Corner',           'TruthSeekerTM'),
+    (4,  '2012-05-20', NULL, 'Minecraft Builders',          'JeremyPlayz'),
+    (5,  '2013-03-01', NULL, 'Chess Gambits',               'PythonGambit'),
+    (6,  '2013-03-12', NULL, 'Cooking With Spam',           'CookingSPAMonCalls'),
+    (7,  '2013-04-10', NULL, 'Rook Takes Queen',            'ChessLaRook'),
+    (8,  '2013-09-10', NULL, 'Doom On Everything',          'xX_Doom_Xx'),
+    (9,  '2014-12-01', NULL, 'Voice Actors Guild',          'FreddyGregVA'),
+    (10, '2016-03-10', NULL, 'AI Against Scammers',         'AIAgainstScamsTwitchTV'),
+    (11, '2016-05-02', NULL, 'Math Nerds',                  'MathNerd'),
+    (12, '2016-06-01', NULL, 'Detroit Sports Fans',         'BaseballFan'),
+    (13, '2017-09-01', NULL, 'Gen Z vs Gen X',              'xX_genz_Xx'),
+    (14, '2020-04-15', NULL, 'Classical Music Lounge',      'BachMozart'),
+    (15, '2021-03-02', NULL, 'Alien Disclosure',            'Aliens_Real'),
+    (16, '2022-02-01', NULL, 'Star Trek Fans',              'BeamMeUpScotty'),
+    (17, '2022-02-18', NULL, 'Motorcycle Garage',           'MotorBikes'),
+    (18, '2022-07-04', NULL, 'Battle Royale Squad',         'SeeUInAFortNight'),
+    (19, '2022-10-01', NULL, 'Cartoon Nostalgia',           'CartoonCallersTwitchTV'),
+    (20, '2023-02-14', NULL, 'Scam Baiters United',         'Media_Trilogy'),
+    (21, '2023-05-20', NULL, 'Tech Support Help Desk',      'HowDoILogOff'),
+    (22, '2023-06-15', NULL, 'Card Game Strategy',          'Jacobinson'),
+    (23, '2024-11-02', NULL, 'Movie Critics Corner',        'MoviesCritic'),
+    (24, '2025-06-20', NULL, 'Medical Mysteries',           'Gregory_House'),
+    (25, '2025-09-01', NULL, 'Whodunit Mystery Solvers',    'GreensSmith');
