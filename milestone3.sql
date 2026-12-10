@@ -195,7 +195,7 @@ VALUES
     (47, 90929464, 296418406, 'Checking', 'PNC Bank'),
     (48, 0403737652527109, 097185417, 'Checking', 'US Bank'),
     (49, 87006383377329479, 223385971, 'Checking', 'US Bank'),
-    (50, 955088340685, 099009805, 'Savings', 'Citibank')
+    (50, 955088340685, 099009805, 'Savings', 'Citibank');
 
 INSERT INTO contact
 VALUES
@@ -320,7 +320,7 @@ VALUES
     (117, '6175550186', 'jedianakinva@gmail.com'),
     (118, '7135550187', 'cartooncallerstwitchtv@hotmail.com'),
     (119, '5035550188', 'whodiditbettertwitchtv@proton.me'),
-    (120, '3055550189', 'scamcallchessanalyzer@hotmail.com')
+    (120, '3055550189', 'scamcallchessanalyzer@hotmail.com');
 
 INSERT INTO employee
 VALUES
@@ -353,7 +353,7 @@ VALUES
     (27, 'Michael Taylor', 973196428, '2014-03-31', '2019-11-22', TRUE, 128500, 27, 27),
     (28, 'Duke Wellington', 986407352, '2019-06-17', NULL, FALSE, 113200, 28, 28),
     (29, 'Mike Taylor', 994723861, '2023-04-03', NULL, FALSE, 57900, 29, 29),
-    (30, 'Sam Livingston', 907581294, '2016-07-11', '2022-01-28', TRUE, 140900, 30, 30)
+    (30, 'Sam Livingston', 907581294, '2016-07-11', '2022-01-28', TRUE, 140900, 30, 30);
 
 INSERT INTO app_user
 VALUES
@@ -456,7 +456,7 @@ VALUES
     ('JediAnakinVA', 'I will bring peace to my empire.', '2022-05-28', NULL, 117),
     ('CartoonCallersTwitchTV', 'Uncle Grandpa did it better. Steven Time', '2022-09-14', 48, 118),
     ('WhoDidItBetterTwitchTV', 'Ngl, the AI did better job', '2023-07-30', 49, 119),
-    ('ScamCallChessAnalyzer', 'What a blunder telling the card PIN', '2025-02-13' , 50, 120)
+    ('ScamCallChessAnalyzer', 'What a blunder telling the card PIN', '2025-02-13' , 50, 120);
 
 INSERT INTO community
 VALUES
