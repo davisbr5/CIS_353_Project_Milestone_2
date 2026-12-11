@@ -177,7 +177,7 @@ CREATE TABLE banking (
     routing_num VARCHAR(9),
     acc_type VARCHAR(10),
     bank_name VARCHAR(40),
-    PRIMARY KEY (bank_id)
+    PRIMARY KEY (bank_id),
     UNIQUE (routing_num, acc_num),
     CHECK (acc_type IN ('Checking', 'Savings'))
 );
@@ -1655,7 +1655,7 @@ LIMIT 1;
 SELECT keyword, COUNT(keyword) AS total
 FROM community_keyword
 GROUP BY keyword
-ORDER BY total;
+ORDER BY total DESC;
 
 -- What are the most popular topics among the forums from the community ‘Minecraft Builders’?
 SELECT keyword, COUNT(keyword) AS total
@@ -1671,24 +1671,24 @@ WHERE EXISTS (
         )
 )
 GROUP BY keyword
-ORDER BY total;
+ORDER BY total DESC;
 
 -- What are the top rated posts of at least 4 stars?
-SELECT post_id, AVG(rating) AS avg_rating
+SELECT post_id, rating
 FROM rates
 GROUP BY post_id
-HAVING avg_rating >= 4
-ORDER BY avg_rating DESC;
+HAVING AVG(rating) >= 4
+ORDER BY rating DESC;
 
 -- What users have at least one post with 4 stars?
 SELECT DISTINCT username
 FROM post
 WHERE EXISTS (
-    SELECT post_id, AVG(rating) AS avg_rating
+    SELECT post_id, rating
     FROM rates
     WHERE post.post_id = rates.post_id
     GROUP BY post_id
-    HAVING avg_rating >= 4
+    HAVING AVG(rating) >= 4
 );
 
 -- What ads still need to be run?
