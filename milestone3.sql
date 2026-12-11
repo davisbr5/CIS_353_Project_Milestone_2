@@ -1633,10 +1633,11 @@ WHERE bank_id IN (SELECT bank_id FROM employee)
 GROUP BY bank_name, acc_type;
 
 -- Which moderators have moderated the most?
-SELECT emp_id, COUNT(mod_id) as total_modded
-FROM m_mods_u
-GROUP BY emp_id
-ORDER BY total_modded DESC;
+SELECT e.name, COUNT(m.mod_id) as total_modded
+FROM employee e
+JOIN m_mods_u m ON m.emp_id = e.emp_id
+GROUP BY e.emp_id, e.name
+ORDER BY total_modded DESC, e.name;
 
 -- Which users have been moderated the most?
 SELECT username, COUNT(mod_id) AS total_modded
@@ -1644,11 +1645,12 @@ FROM m_mods_u
 GROUP BY username
 ORDER BY total_modded DESC;
 
--- Which community has the most users?
-SELECT community_id, COUNT(username) AS total_users
-FROM joins
-GROUP BY community_id
-ORDER BY total_users DESC
+-- Which community has the most users, and who created it?
+SELECT c.name, c.username AS creator, COUNT(j.username) AS total_users
+FROM community c
+JOIN joins j ON j.community_id = c.community_id
+GROUP BY c.community_id, c.name, c.username
+ORDER BY total_users DESC, c.name;
 LIMIT 1;
 
 -- What are the most popular topics among the communities?
@@ -1700,6 +1702,21 @@ WHERE ad_total > ad_ran;
 SELECT ord_id
 FROM ad_order
 WHERE ad_total = ad_ran;
+
+-- What is the ranking of most ads purchased to least among the advertisers?
+SELECT username, SUM(ad_total) AS total_purchased
+FROM ad_order
+GROUP BY username
+ORDER BY total_purchased;
+
+-- Which communities have an above average post rating?
+SELECT c.name, ROUND(AVG(r.rating)) AS avg_rating, COUNT(r.rating) AS num_ratings
+FROM community c
+JOIN post p ON p.community_id = c.community_id
+JOIN rates r ON r.post_id = p.post_id
+GROUP BY c.community_id, c.name
+HAVING AVG(r.rating) > (SELECT AVG(rating) FROM rates)
+ORDER BY avg_rating DESC;
 
 -- Indexing
 
