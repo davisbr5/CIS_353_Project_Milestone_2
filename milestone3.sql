@@ -1475,8 +1475,20 @@ LIMIT 1;
 
 -- Shows all the mod logs for the user ‘FootballWatcher’
 CREATE INDEX idx_m_mods_u ON m_mods_u (username);
-EXPLAIN SELECT * FROM m_mods_u WHERE username = ‘FootballWatcher’;
+EXPLAIN SELECT * FROM m_mods_u WHERE username = 'FootballWatcher';
 
 -- Shows the average rating of post_id 53
 CREATE INDEX idx_rates ON rates (post_id);
 EXPLAIN SELECT AVG(rating) AS avg_rating FROM rates WHERE post_id = 53;
+
+-- Shows all the community_ids that has the keyword 'puzzles'
+CREATE INDEX idx_community_keyword ON community_keyword (keyword);
+EXPLAIN SELECT community_id FROM community_keyword WHERE keyword = 'puzzles';
+
+-- Shows all the forum_ids that has the keyword 'puzzles'
+CREATE INDEX idx_forum_keyword ON forum_keyword (keyword);
+EXPLAIN SELECT forum_id FROM forum_keyword WHERE keyword = 'puzzles';
+
+--Shows all the post_ids that has the keyword 'puzzles'
+CREATE INDEX idx_post_keyword ON post_keyword (keyword);
+EXPLAIN SELECT post_id FROM post_keyword WHERE keyword = 'puzzles';
