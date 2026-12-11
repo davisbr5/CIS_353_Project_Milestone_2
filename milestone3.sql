@@ -185,7 +185,7 @@ CREATE TABLE banking (
 CREATE TABLE contact (
 	contact_id INT,
 	phone_number VARCHAR(10),
-	email VARCHAR(50),
+	email VARCHAR(50) UNIQUE,
 	PRIMARY KEY (contact_id)
 );
 
@@ -236,7 +236,7 @@ CREATE TABLE ad_order (
 CREATE TABLE employee (
 	emp_id INT,
 	name VARCHAR(40),
-	ssn INT,
+	ssn INT UNIQUE,
 	emp_start TIMESTAMPTZ NOT NULL,
 	emp_end TIMESTAMPTZ,
 	is_retired BOOLEAN,
