@@ -324,7 +324,34 @@ CREATE TABLE post_keyword (
 	FOREIGN KEY (post_id) REFERENCES post(post_id) ON DELETE CASCADE
 );
 
+-- Trigger
+
+CREATE OR REPLACE FUNCTION office_mod_overlap()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+    IF TG_TABLE_NAME = 'office' THEN
+        IF EXISTS (SELECT 1 FROM moderator WHERE emp_id = NEW.emp_id) THEN
+            RAISE EXCEPTION 'Employee % is already a moderator', NEW.emp_id;
+        END IF;
+    ELSE
+        IF EXISTS (SELECT 1 FROM office WHERE emp_id = NEW.emp_id) THEN
+            RAISE EXCEPTION 'Employee % is already office staff', NEW.emp_id;
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER office_no_overlap
+    BEFORE INSERT ON office
+    FOR EACH ROW EXECUTE FUNCTION office_mod_overlap();
+
+CREATE TRIGGER mod_no_overlap
+    BEFORE INSERT ON moderator
+    FOR EACH ROW EXECUTE FUNCTION office_mod_overlap();
+
 -- Dataset
+
 INSERT INTO banking
 VALUES
     (1, '640454197', '043534355', 'Checking', 'PNC Bank'),
