@@ -3,7 +3,174 @@ Project: Social Community
 Authors: Brandon Davis and Alexander Mulder
 Institution: Grand Valley State University
 Course and Section: CIS 353-04
+
+Syntax verified for PostgreSQL
 */
+
+-- Functional Dependencies and Normalization
+
+/*
+banking(bank_id, acc_num, routing_num, acc_type, bank_name)
+Let bank_id = A, acc_num = B, routing_num = C, acc_type = D, and bank_name = E
+{A→B, A→C, A→D, A→E}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+contact(contact_id, phone_number, email)
+Let contact_id = A, phone_number = B, and email = C
+{A→B, A→C}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+app_user(username, password, date_made, bank_id, contact_id)
+Let username = A, password = B, date_made = C, bank_id = D, and contact_id = E
+{A→B, A→C, A→D, A→E}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+community(community_id, date_made, image, name, username)
+Let community_id = A, date_made = B, image = C, name = D, and username = E
+{A→B, A→C, A→D, A→E}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+post(post_id, date_made, username, community_id)
+Let post_id = A, date_made = B, username = C, and community_id = D
+{A→B, A→C, A→D}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+ad_order(ord_id, ad_total, ad_ran, username, post_id)
+Let ord_id = A, ad_total = B, ad_ran = C, username = D, and post_id = E
+{A→B, A→C, A→D, A→E}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+employee(emp_id, name, ssn, emp_start, emp_end, is_retired, salary, bank_id, contact_id)
+Let emp_id = A, name = B, ssn = C, emp_start = D, emp_end = E, is_retired = F, salary = G, bank_id = H, and contact_id = I
+{A→B, A→C, A→D, A→E, A→F, A→G, A→H, A→I}
+Candidate Key = A, C
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+office(emp_id)
+Let emp_id = A
+{}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+moderator(emp_id)
+Let emp_id = A
+{}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+m_mods_u(mod_id, time, reason, emp_id, username)
+Let mod_id = A, time = B, reason = C, emp_id = D, and username = E
+{A→B, A→C, A→D, A→E}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+joins(username, community_id)
+Let username = A and community_id = B
+{}
+Candidate Key = AB
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of AB.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+rates(username, post_id, rating)
+Let username = A, post_id = B, and rating = C
+{AB→C}
+Candidate Key = AB
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of AB.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+community_keyword(community_id, keyword)
+Let community_id = A and keyword = B
+{}
+Candidate Key = AB
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of AB.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+forum(forum_id, date_made, title, username, community_id)
+Let forum_id = A, date_made = B, title = C, username = D, and community_id = E
+{A→B, A→C, A→D, A→E}
+Candidate Key = A
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of A.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+forum_keyword(forum_id, keyword)
+Let forum_id = A and keyword = B
+{}
+Candidate Key = AB
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of AB.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+
+post_keyword(post_id, keyword)
+Let post_id = A and keyword = B
+{}
+Candidate Key = AB
+All attributes are atomic.
+Every non-prime attribute is determined by the whole key of AB.
+No non-prime attribute is determined by another non-prime attribute.
+Every determinant is a superkey.
+BCNF
+*/
+
 CREATE TABLE banking (
     bank_id INT,
     acc_num VARCHAR(17),
