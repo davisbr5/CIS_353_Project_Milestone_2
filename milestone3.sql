@@ -1609,23 +1609,23 @@ VALUES
 
 -- Indexing
 
--- Shows all the mod logs for the user ‘FootballWatcher’
+-- Shows all the mod logs for the user ‘FootballWatcher’, only 2 of 26 rows
 CREATE INDEX idx_m_mods_u ON m_mods_u (username);
 EXPLAIN SELECT * FROM m_mods_u WHERE username = 'FootballWatcher';
 
--- Shows the average rating of post_id 53
+-- Shows the average rating of post_id 53, only one row
 CREATE INDEX idx_rates ON rates (post_id);
 EXPLAIN SELECT AVG(rating) AS avg_rating FROM rates WHERE post_id = 53;
 
--- Shows all the community_ids that has the keyword 'puzzles'
+-- Shows all the community_ids that has the keyword 'puzzles', very few rows
 CREATE INDEX idx_community_keyword ON community_keyword (keyword);
 EXPLAIN SELECT community_id FROM community_keyword WHERE keyword = 'puzzles';
 
--- Shows all the forum_ids that has the keyword 'puzzles'
+-- Shows all the forum_ids that has the keyword 'puzzles', very few rows
 CREATE INDEX idx_forum_keyword ON forum_keyword (keyword);
 EXPLAIN SELECT forum_id FROM forum_keyword WHERE keyword = 'puzzles';
 
---Shows all the post_ids that has the keyword 'puzzles'
+--Shows all the post_ids that has the keyword 'puzzles', very few rows
 CREATE INDEX idx_post_keyword ON post_keyword (keyword);
 EXPLAIN SELECT post_id FROM post_keyword WHERE keyword = 'puzzles';
 
@@ -1772,3 +1772,19 @@ JOIN rates r ON r.post_id = p.post_id
 GROUP BY c.community_id, c.name
 HAVING AVG(r.rating) > (SELECT AVG(rating) FROM rates)
 ORDER BY avg_rating DESC;
+
+-- Find 'Football Watcher's moderation incidents
+SELECT m.time, e.name AS moderator, m.reason
+FROM m_mods_u m
+JOIN employee e ON e.emp_id = m.emp_id
+WHERE m.username = 'FootballWatcher'
+ORDER BY m.time;
+
+-- How many members in communities with the keyword 'puzzles'?
+SELECT c.name, c.username AS creator, COUNT(j.username) AS members
+FROM community c
+JOIN community_keyword k ON k.community_id = c.community_id
+JOIN joins j ON j.community_id = c.community_id
+WHERE k.keyword = 'puzzles'
+GROUP BY c.community_id, c.name, c.username
+ORDER BY members DESC;
