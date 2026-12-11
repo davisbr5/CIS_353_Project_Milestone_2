@@ -178,6 +178,8 @@ CREATE TABLE banking (
     acc_type VARCHAR(10),
     bank_name VARCHAR(40),
     PRIMARY KEY (bank_id)
+    UNIQUE (routing_num, acc_num),
+    CHECK (acc_type IN ('Checking', 'Savings'))
 );
 
 CREATE TABLE contact (
@@ -194,8 +196,8 @@ CREATE TABLE app_user (
 	bank_id INT,
 	contact_id INT NOT NULL,
 	PRIMARY KEY (username),
-	FOREIGN KEY (bank_id) REFERENCES banking(bank_id),
-	FOREIGN KEY (contact_id) REFERENCES contact(contact_id)
+	FOREIGN KEY (bank_id) REFERENCES banking(bank_id) ON DELETE SET NULL,
+	FOREIGN KEY (contact_id) REFERENCES contact(contact_id) ON DELETE RESTRICT
 );
 
 CREATE TABLE community (
@@ -205,7 +207,7 @@ CREATE TABLE community (
 	name VARCHAR(40),
 	username VARCHAR(40) NOT NULL,
 	PRIMARY KEY (community_id),
-	FOREIGN KEY (username) REFERENCES app_user(username)
+	FOREIGN KEY (username) REFERENCES app_user(username) ON DELETE RESTRICT
 );
 
 CREATE TABLE post (
@@ -214,8 +216,8 @@ CREATE TABLE post (
 	username VARCHAR(40),
 	community_id INT,
 	PRIMARY KEY (post_id),
-	FOREIGN KEY (username) REFERENCES app_user(username),
-	FOREIGN KEY (community_id) REFERENCES community(community_id)
+	FOREIGN KEY (username) REFERENCES app_user(username) ON DELETE RESTRICT,
+	FOREIGN KEY (community_id) REFERENCES community(community_id) ON DELETE CASCADE
 );
 
 CREATE TABLE ad_order (
@@ -225,8 +227,10 @@ CREATE TABLE ad_order (
 	username VARCHAR(40) NOT NULL,
 	post_id INT,
 	PRIMARY KEY (ord_id),
-	FOREIGN KEY (username) REFERENCES app_user(username),
-	FOREIGN KEY (post_id) REFERENCES post(post_id)
+    CHECK (ad_total >= 0),
+    CHECK (ad_ran >= 0 AND ad_ran <= ad_total),
+	FOREIGN KEY (username) REFERENCES app_user(username) ON DELETE RESTRICT,
+	FOREIGN KEY (post_id) REFERENCES post(post_id) ON DELETE SET NULL
 );
 
 CREATE TABLE employee (
@@ -240,20 +244,23 @@ CREATE TABLE employee (
 	bank_id INT NOT NULL,
 	contact_id INT NOT NULL,
 	PRIMARY KEY (emp_id),
-	FOREIGN KEY (bank_id) REFERENCES banking(bank_id),
-	FOREIGN KEY (contact_id) REFERENCES contact(contact_id)
+    CHECK (salary > 0),
+    CHECK (emp_end IS NULL OR emp_end >= emp_start),
+    CHECK (NOT is_retired OR emp_end IS NOT NULL),
+	FOREIGN KEY (bank_id) REFERENCES banking(bank_id) ON DELETE RESTRICT,
+	FOREIGN KEY (contact_id) REFERENCES contact(contact_id) ON DELETE RESTRICT
 );
 
 CREATE TABLE office (
 	emp_id INT,
 	PRIMARY KEY (emp_id),
-	FOREIGN KEY (emp_id) REFERENCES employee(emp_id)
+	FOREIGN KEY (emp_id) REFERENCES employee(emp_id) ON DELETE CASCADE
 );
 
 CREATE TABLE moderator (
 	emp_id INT,
 	PRIMARY KEY (emp_id),
-	FOREIGN KEY (emp_id) REFERENCES employee(emp_id)
+	FOREIGN KEY (emp_id) REFERENCES employee(emp_id) ON DELETE CASCADE
 );
 
 CREATE TABLE m_mods_u (
@@ -263,16 +270,16 @@ CREATE TABLE m_mods_u (
 	emp_id INT,
 	username VARCHAR(40),
 	PRIMARY KEY (mod_id),
-	FOREIGN KEY (emp_id) REFERENCES moderator(emp_id),
-	FOREIGN KEY (username) REFERENCES app_user(username)
+	FOREIGN KEY (emp_id) REFERENCES moderator(emp_id) ON DELETE RESTRICT,
+	FOREIGN KEY (username) REFERENCES app_user(username) ON DELETE RESTRICT
 );
 
 CREATE TABLE joins (
 	username VARCHAR(40),
 	community_id INT,
 	PRIMARY KEY (username, community_id),
-	FOREIGN KEY (username) REFERENCES app_user(username),
-	FOREIGN KEY (community_id) REFERENCES community(community_id)
+	FOREIGN KEY (username) REFERENCES app_user(username) ON DELETE CASCADE,
+	FOREIGN KEY (community_id) REFERENCES community(community_id) ON DELETE CASCADE
 );
 
 CREATE TABLE rates (
@@ -280,15 +287,16 @@ CREATE TABLE rates (
 	post_id INT,
 	rating INT,
 	PRIMARY KEY (username, post_id),
-    FOREIGN KEY (username) REFERENCES app_user(username),
-    FOREIGN KEY (post_id) REFERENCES post(post_id)
+    CHECK (rating BETWEEN 1 AND 5),
+    FOREIGN KEY (username) REFERENCES app_user(username) ON DELETE CASCADE,
+    FOREIGN KEY (post_id) REFERENCES post(post_id) ON DELETE CASCADE
 );
 
 CREATE TABLE community_keyword (
 	community_id INT,
 	keyword VARCHAR(40),
 	PRIMARY KEY (community_id, keyword),
-	FOREIGN KEY (community_id) REFERENCES community(community_id)
+	FOREIGN KEY (community_id) REFERENCES community(community_id) ON DELETE CASCADE
 );
 
 CREATE TABLE forum (
@@ -298,22 +306,22 @@ CREATE TABLE forum (
 	username VARCHAR(40) NOT NULL,
 	community_id INT NOT NULL,
 	PRIMARY KEY (forum_id),
-	FOREIGN KEY (username) REFERENCES app_user(username),
-	FOREIGN KEY (community_id) REFERENCES community(community_id)
+	FOREIGN KEY (username) REFERENCES app_user(username) ON DELETE RESTRICT,
+	FOREIGN KEY (community_id) REFERENCES community(community_id) ON DELETE CASCADE 
 );
 
 CREATE TABLE forum_keyword (
 	forum_id INT,
 	keyword VARCHAR(40),
 	PRIMARY KEY (forum_id, keyword),
-	FOREIGN KEY (forum_id) REFERENCES forum(forum_id)
+	FOREIGN KEY (forum_id) REFERENCES forum(forum_id) ON DELETE CASCADE
 );
 
 CREATE TABLE post_keyword (
 	post_id INT,
 	keyword VARCHAR(40),
 	PRIMARY KEY (post_id, keyword),
-	FOREIGN KEY (post_id) REFERENCES post(post_id)
+	FOREIGN KEY (post_id) REFERENCES post(post_id) ON DELETE CASCADE
 );
 
 -- Dataset
