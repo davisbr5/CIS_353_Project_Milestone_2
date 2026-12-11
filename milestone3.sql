@@ -1602,7 +1602,30 @@ VALUES
     (25, '2026-03-19 13:58:00', 'Harassment in the Medical Mysteries community', 9, 'Jacob_Livingston'),
     (26, '2026-08-07 10:10:00', 'Posting links to phishing websites', 29, 'sadguy');
 
+-- Indexing
+
+-- Shows all the mod logs for the user ‘FootballWatcher’
+CREATE INDEX idx_m_mods_u ON m_mods_u (username);
+EXPLAIN SELECT * FROM m_mods_u WHERE username = 'FootballWatcher';
+
+-- Shows the average rating of post_id 53
+CREATE INDEX idx_rates ON rates (post_id);
+EXPLAIN SELECT AVG(rating) AS avg_rating FROM rates WHERE post_id = 53;
+
+-- Shows all the community_ids that has the keyword 'puzzles'
+CREATE INDEX idx_community_keyword ON community_keyword (keyword);
+EXPLAIN SELECT community_id FROM community_keyword WHERE keyword = 'puzzles';
+
+-- Shows all the forum_ids that has the keyword 'puzzles'
+CREATE INDEX idx_forum_keyword ON forum_keyword (keyword);
+EXPLAIN SELECT forum_id FROM forum_keyword WHERE keyword = 'puzzles';
+
+--Shows all the post_ids that has the keyword 'puzzles'
+CREATE INDEX idx_post_keyword ON post_keyword (keyword);
+EXPLAIN SELECT post_id FROM post_keyword WHERE keyword = 'puzzles';
+
 -- Queries
+
 -- How many employees are working at the company?
 SELECT COUNT(*) AS total_emp
 FROM employee
@@ -1744,25 +1767,3 @@ JOIN rates r ON r.post_id = p.post_id
 GROUP BY c.community_id, c.name
 HAVING AVG(r.rating) > (SELECT AVG(rating) FROM rates)
 ORDER BY avg_rating DESC;
-
--- Indexing
-
--- Shows all the mod logs for the user ‘FootballWatcher’
-CREATE INDEX idx_m_mods_u ON m_mods_u (username);
-EXPLAIN SELECT * FROM m_mods_u WHERE username = 'FootballWatcher';
-
--- Shows the average rating of post_id 53
-CREATE INDEX idx_rates ON rates (post_id);
-EXPLAIN SELECT AVG(rating) AS avg_rating FROM rates WHERE post_id = 53;
-
--- Shows all the community_ids that has the keyword 'puzzles'
-CREATE INDEX idx_community_keyword ON community_keyword (keyword);
-EXPLAIN SELECT community_id FROM community_keyword WHERE keyword = 'puzzles';
-
--- Shows all the forum_ids that has the keyword 'puzzles'
-CREATE INDEX idx_forum_keyword ON forum_keyword (keyword);
-EXPLAIN SELECT forum_id FROM forum_keyword WHERE keyword = 'puzzles';
-
---Shows all the post_ids that has the keyword 'puzzles'
-CREATE INDEX idx_post_keyword ON post_keyword (keyword);
-EXPLAIN SELECT post_id FROM post_keyword WHERE keyword = 'puzzles';
