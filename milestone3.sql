@@ -13,7 +13,7 @@ Syntax verified for PostgreSQL
 banking(bank_id, acc_num, routing_num, acc_type, bank_name)
 Let bank_id = A, acc_num = B, routing_num = C, acc_type = D, and bank_name = E
 {A→B, A→C, A→D, A→E}
-Candidate Key = A
+Candidate Key = A, BC
 All attributes are atomic.
 Every non-prime attribute is determined by the whole key of A.
 No non-prime attribute is determined by another non-prime attribute.
@@ -23,7 +23,7 @@ BCNF
 contact(contact_id, phone_number, email)
 Let contact_id = A, phone_number = B, and email = C
 {A→B, A→C}
-Candidate Key = A
+Candidate Key = A, C
 All attributes are atomic.
 Every non-prime attribute is determined by the whole key of A.
 No non-prime attribute is determined by another non-prime attribute.
@@ -1650,6 +1650,56 @@ FROM joins
 GROUP BY community_id
 ORDER BY total_users DESC
 LIMIT 1;
+
+-- What are the most popular topics among the communities?
+SELECT keyword, COUNT(keyword) AS total
+FROM community_keyword
+GROUP BY keyword
+ORDER BY total;
+
+-- What are the most popular topics among the forums from the community ‘Minecraft Builders’?
+SELECT keyword, COUNT(keyword) AS total
+FROM forum_keyword
+WHERE EXISTS (
+	SELECT 1
+	FROM forum
+	WHERE forum.forum_id = forum_keyword.forum_id AND EXISTS (
+        SELECT 1
+        FROM community
+        WHERE forum.community_id = community.community_id AND
+        community.name = 'Minecraft Builders'
+        )
+)
+GROUP BY keyword
+ORDER BY total;
+
+-- What are the top rated posts of at least 4 stars?
+SELECT post_id, AVG(rating) AS avg_rating
+FROM rates
+GROUP BY post_id
+HAVING avg_rating >= 4
+ORDER BY avg_rating DESC;
+
+-- What users have at least one post with 4 stars?
+SELECT DISTINCT username
+FROM post
+WHERE EXISTS (
+    SELECT post_id, AVG(rating) AS avg_rating
+    FROM rates
+    WHERE post.post_id = rates.post_id
+    GROUP BY post_id
+    HAVING avg_rating >= 4
+);
+
+-- What ads still need to be run?
+SELECT ord_id
+FROM ad_order
+WHERE ad_total > ad_ran;
+
+-- What ads are fulfilled on their orders?
+SELECT ord_id
+FROM ad_order
+WHERE ad_total = ad_ran;
 
 -- Indexing
 
