@@ -1613,7 +1613,7 @@ VALUES
 CREATE INDEX idx_m_mods_u ON m_mods_u (username);
 EXPLAIN SELECT * FROM m_mods_u WHERE username = 'FootballWatcher';
 
--- Shows the average rating of post_id 53, only one row
+-- Shows the average rating of post_id 53, only four rows
 CREATE INDEX idx_rates ON rates (post_id);
 EXPLAIN SELECT AVG(rating) AS avg_rating FROM rates WHERE post_id = 53;
 
@@ -1625,9 +1625,13 @@ EXPLAIN SELECT community_id FROM community_keyword WHERE keyword = 'puzzles';
 CREATE INDEX idx_forum_keyword ON forum_keyword (keyword);
 EXPLAIN SELECT forum_id FROM forum_keyword WHERE keyword = 'puzzles';
 
---Shows all the post_ids that has the keyword 'puzzles', very few rows
+-- Shows all the post_ids that has the keyword 'puzzles', very few rows
 CREATE INDEX idx_post_keyword ON post_keyword (keyword);
 EXPLAIN SELECT post_id FROM post_keyword WHERE keyword = 'puzzles';
+
+-- Shows all the post_ids that are in community_id 7, only 4 rows
+CREATE INDEX idx_post_community ON post (community_id);
+EXPLAIN SELECT post_id FROM post WHERE community_id = 7;
 
 -- Queries
 
