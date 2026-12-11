@@ -1432,7 +1432,7 @@ WHERE emp_id IN (SELECT emp_id FROM moderator);
 -- Which employees were hired within the last year?
 SELECT emp_id
 FROM employee
-WHERE emp_start >= NOW() - INTERVAL '1 year';
+WHERE emp_start >= '2025-12-11 11:00:00';
 
 -- Which employees are working at the company the longest?
 SELECT emp_id
