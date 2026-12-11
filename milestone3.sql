@@ -1,3 +1,9 @@
+/*
+Project: Social Community
+Authors: Brandon Davis and Alexander Mulder
+Institution: Grand Valley State University
+Course and Section: CIS 353-04
+*/
 CREATE TABLE banking (
     bank_id INT,
     acc_num VARCHAR(17),
