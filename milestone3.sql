@@ -327,56 +327,56 @@ CREATE TABLE post_keyword (
 -- Dataset
 INSERT INTO banking
 VALUES
-    (1, 640454197, '043534355', 'Checking', 'PNC Bank'),
-	(2, 404969793084, '091428471', 'Checking', 'US Bank'),
-	(3, 462751285282194, '121332291', 'Checking', 'Wells Fargo'),
-	(4, 2009418307462, '091135858', 'Checking', 'US Bank'),
-	(5, 84064795376, '042406730', 'Checking', 'Fifth Third Bank'),
-	(6, 46992913574637835, '042999030', 'Savings', 'Fifth Third Bank'),
-	(7, 52684643975784041, '091279361', 'Savings', 'US Bank'),
-	(8, 4351543792600, '043741449', 'Savings', 'PNC Bank'),
-	(9, 944572494093178, '026932822', 'Savings', 'Bank of America'),
-	(10, 0141680064984222, '021777859', 'Savings', 'Citibank'),
-	(11, 545953824366, '322064245', 'Checking', 'Wells Fargo'),
-    (12, 615135594076, '122150579', 'Savings', 'Citibank'),
-    (13, 21055491, '093130411', 'Savings', 'Fifth Third Bank'),
-    (14, 61504480396308, '059355609', 'Checking', 'Wells Fargo'),
-    (15, 61111125, '023720794', 'Checking', 'Fifth Third Bank'),
-    (16, 6593559271, '241241903', 'Checking', 'PNC Bank'),
-    (17, 340962971953, '107012454', 'Savings', 'PNC Bank'),
-    (18, 58792392518246392, '216208528', 'Savings', 'Fifth Third Bank'),
-   	(19, 002553751666495, '270229734', 'Savings', 'Fifth Third Bank'),
-    (20, 7727224665, '328023675', 'Savings', 'US Bank'),
-    (21, 957981036821176, '106110739', 'Savings', 'PNC Bank'),
-    (22, 78974088113, '320246939', 'Checking', 'PNC Bank'),
-    (23, 54831547663146, '316624756', 'Checking', 'Wells Fargo'),
-    (24, 46372431, '048511687', 'Savings', 'Fifth Third Bank'),
-    (25, 50956870, '292328943', 'Savings', 'PNC Bank'),
-    (26, 362634845, '035958716', 'Savings', 'US Bank'),
-    (27, 6860165131, '287126040', 'Savings', 'Wells Fargo'),
-    (28, 9091852720596, '244286240', 'Checking', 'Wells Fargo'),
-    (29, 523746802356, '231686840', 'Savings', 'US Bank'),
-    (30, 94565299, '117626144', 'Savings', 'PNC Bank'),
-    (31, 1281436033638738, '034784923', 'Checking', 'US Bank'),
-    (32, 1777309665916, '303069609', 'Checking', 'Fifth Third Bank'),
-    (33, 444042599407760, '066285076', 'Checking', 'Bank of America'),
-    (34, 95076433141, '319468702', 'Savings', 'Bank of America'),
-    (35, 77551013759, '212874613', 'Savings', 'Bank of America'),
-    (36, 677128339555952, '056251188', 'Checking', 'Wells Fargo'),
-    (37, 3747292931, '122794977', 'Checking', 'Fifth Third Bank'),
-    (38, 2372515168682, '126814691', 'Savings', 'Wells Fargo'),
-    (39, 7396770041, '294974175', 'Savings', 'Wells Fargo'),
-    (40, 99617706430, '029155046', 'Checking', 'Bank of America'),
-	(41, 03162384893, '219590534', 'Checking', 'US Bank'),
-    (42, 6679597784067063, '314287959', 'Checking', 'PNC Bank'),
-    (43, 340465130, '273672016', 'Savings', 'Bank of America'),
-    (44, 5557041381, '308355240', 'Savings', 'US Bank'),
-    (45, 987500137, '293878104', 'Checking', 'PNC Bank'),
-    (46, 765450039577, '277101907', 'Savings', 'US Bank'),
-    (47, 90929464, '296418406', 'Checking', 'PNC Bank'),
-    (48, 0403737652527109, '097185417', 'Checking', 'US Bank'),
-    (49, 87006383377329479, '223385971', 'Checking', 'US Bank'),
-    (50, 955088340685, '099009805', 'Savings', 'Citibank');
+    (1, '640454197', '043534355', 'Checking', 'PNC Bank'),
+	(2, '404969793084', '091428471', 'Checking', 'US Bank'),
+	(3, '462751285282194', '121332291', 'Checking', 'Wells Fargo'),
+	(4, '2009418307462', '091135858', 'Checking', 'US Bank'),
+	(5, '84064795376', '042406730', 'Checking', 'Fifth Third Bank'),
+	(6, '46992913574637835', '042999030', 'Savings', 'Fifth Third Bank'),
+	(7, '52684643975784041', '091279361', 'Savings', 'US Bank'),
+	(8, '4351543792600', '043741449', 'Savings', 'PNC Bank'),
+	(9, '944572494093178', '026932822', 'Savings', 'Bank of America'),
+	(10, '0141680064984222', '021777859', 'Savings', 'Citibank'),
+	(11, '545953824366', '322064245', 'Checking', 'Wells Fargo'),
+    (12, '615135594076', '122150579', 'Savings', 'Citibank'),
+    (13, '21055491', '093130411', 'Savings', 'Fifth Third Bank'),
+    (14, '61504480396308', '059355609', 'Checking', 'Wells Fargo'),
+    (15, '61111125', '023720794', 'Checking', 'Fifth Third Bank'),
+    (16, '6593559271', '241241903', 'Checking', 'PNC Bank'),
+    (17, '340962971953', '107012454', 'Savings', 'PNC Bank'),
+    (18, '58792392518246392', '216208528', 'Savings', 'Fifth Third Bank'),
+   	(19, '002553751666495', '270229734', 'Savings', 'Fifth Third Bank'),
+    (20, '7727224665', '328023675', 'Savings', 'US Bank'),
+    (21, '957981036821176', '106110739', 'Savings', 'PNC Bank'),
+    (22, '78974088113', '320246939', 'Checking', 'PNC Bank'),
+    (23, '54831547663146', '316624756', 'Checking', 'Wells Fargo'),
+    (24, '46372431', '048511687', 'Savings', 'Fifth Third Bank'),
+    (25, '50956870', '292328943', 'Savings', 'PNC Bank'),
+    (26, '362634845', '035958716', 'Savings', 'US Bank'),
+    (27, '6860165131', '287126040', 'Savings', 'Wells Fargo'),
+    (28, '9091852720596', '244286240', 'Checking', 'Wells Fargo'),
+    (29, '523746802356', '231686840', 'Savings', 'US Bank'),
+    (30, '94565299', '117626144', 'Savings', 'PNC Bank'),
+    (31, '1281436033638738', '034784923', 'Checking', 'US Bank'),
+    (32, '1777309665916', '303069609', 'Checking', 'Fifth Third Bank'),
+    (33, '444042599407760', '066285076', 'Checking', 'Bank of America'),
+    (34, '95076433141', '319468702', 'Savings', 'Bank of America'),
+    (35, '77551013759', '212874613', 'Savings', 'Bank of America'),
+    (36, '677128339555952', '056251188', 'Checking', 'Wells Fargo'),
+    (37, '3747292931', '122794977', 'Checking', 'Fifth Third Bank'),
+    (38, '2372515168682', '126814691', 'Savings', 'Wells Fargo'),
+    (39, '7396770041', '294974175', 'Savings', 'Wells Fargo'),
+    (40, '99617706430', '029155046', 'Checking', 'Bank of America'),
+	(41, '03162384893', '219590534', 'Checking', 'US Bank'),
+    (42, '6679597784067063', '314287959', 'Checking', 'PNC Bank'),
+    (43, '340465130', '273672016', 'Savings', 'Bank of America'),
+    (44, '5557041381', '308355240', 'Savings', 'US Bank'),
+    (45, '987500137', '293878104', 'Checking', 'PNC Bank'),
+    (46, '765450039577', '277101907', 'Savings', 'US Bank'),
+    (47, '90929464', '296418406', 'Checking', 'PNC Bank'),
+    (48, '0403737652527109', '097185417', 'Checking', 'US Bank'),
+    (49, '87006383377329479', '223385971', 'Checking', 'US Bank'),
+    (50, '955088340685', '099009805', 'Savings', 'Citibank');
 
 INSERT INTO contact
 VALUES
@@ -1650,7 +1650,7 @@ SELECT c.name, c.username AS creator, COUNT(j.username) AS total_users
 FROM community c
 JOIN joins j ON j.community_id = c.community_id
 GROUP BY c.community_id, c.name, c.username
-ORDER BY total_users DESC, c.name;
+ORDER BY total_users DESC, c.name
 LIMIT 1;
 
 -- What are the most popular topics among the communities?
@@ -1676,17 +1676,17 @@ GROUP BY keyword
 ORDER BY total DESC;
 
 -- What are the top rated posts of at least 4 stars?
-SELECT post_id, rating
+SELECT post_id, AVG(rating) AS avg_rating
 FROM rates
 GROUP BY post_id
 HAVING AVG(rating) >= 4
-ORDER BY rating DESC;
+ORDER BY avg_rating DESC;
 
 -- What users have at least one post with 4 stars?
 SELECT DISTINCT username
 FROM post
 WHERE EXISTS (
-    SELECT post_id, rating
+    SELECT 1
     FROM rates
     WHERE post.post_id = rates.post_id
     GROUP BY post_id
@@ -1707,10 +1707,10 @@ WHERE ad_total = ad_ran;
 SELECT username, SUM(ad_total) AS total_purchased
 FROM ad_order
 GROUP BY username
-ORDER BY total_purchased;
+ORDER BY total_purchased DESC;
 
 -- Which communities have an above average post rating?
-SELECT c.name, ROUND(AVG(r.rating)) AS avg_rating, COUNT(r.rating) AS num_ratings
+SELECT c.name, ROUND(AVG(r.rating), 2) AS avg_rating, COUNT(r.rating) AS num_ratings
 FROM community c
 JOIN post p ON p.community_id = c.community_id
 JOIN rates r ON r.post_id = p.post_id
