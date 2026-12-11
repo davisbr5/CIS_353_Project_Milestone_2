@@ -1470,3 +1470,13 @@ FROM joins
 GROUP BY community_id
 ORDER BY total_users DESC
 LIMIT 1;
+
+-- Indexing
+
+-- Shows all the mod logs for the user ‘FootballWatcher’
+CREATE INDEX idx_m_mods_u ON m_mods_u (username);
+EXPLAIN SELECT * FROM m_mods_u WHERE username = ‘FootballWatcher’;
+
+-- Shows the average rating of post_id 53
+CREATE INDEX idx_rates ON rates (post_id);
+EXPLAIN SELECT AVG(rating) AS avg_rating FROM rates WHERE post_id = 53;
