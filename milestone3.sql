@@ -171,6 +171,11 @@ Every determinant is a superkey.
 BCNF
 */
 
+DROP TABLE IF EXISTS post_keyword, forum_keyword, forum, community_keyword,
+    rates, joins, m_mods_u, moderator, office, employee, ad_order,
+    post, community, app_user, contact, banking CASCADE;
+DROP FUNCTION IF EXISTS office_mod_overlap() CASCADE;
+
 CREATE TABLE banking (
     bank_id INT,
     acc_num VARCHAR(17),
@@ -343,11 +348,11 @@ END;
 $$;
 
 CREATE TRIGGER office_no_overlap
-    BEFORE INSERT ON office
+    BEFORE INSERT OR UPDATE ON office
     FOR EACH ROW EXECUTE FUNCTION office_mod_overlap();
 
 CREATE TRIGGER mod_no_overlap
-    BEFORE INSERT ON moderator
+    BEFORE INSERT OR UPDATE ON moderator
     FOR EACH ROW EXECUTE FUNCTION office_mod_overlap();
 
 -- Dataset
